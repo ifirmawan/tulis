@@ -1,20 +1,20 @@
-<!doctype html><html lang="id"><meta charset="utf-8"><title>Tulis · AI</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Tulis · AI settings</title>
 <link rel="stylesheet" href="style.css">
 <style>body{margin:5vh auto;width:min(520px,96vw)}input,textarea,select{font:inherit;box-sizing:border-box;width:100%;padding:10px;border:1px solid #ccd8d1;border-radius:8px;margin:6px 0 14px}p{margin-bottom:16px}</style>
 <header>Tulis <small>AI · BYOK</small></header>
 <main>
-<h2>Koreksi saat mengetik</h2>
-<p>Setelah jeda 1,5 detik, isi kolom aktif hingga 4.000 karakter dikirim ke provider yang dipilih di situs yang Anda izinkan. Permintaan dikenai biaya API. Hindari situs dengan data rahasia.</p>
-<label for="provider">Provider AI</label>
+<h2>Check grammar as you type</h2>
+<p>On allowed websites, Tulis sends the entire active field (6–4,000 characters) to your AI provider after a 1.5-second pause. API charges may apply. Avoid sites with sensitive information.</p>
+<label for="provider">AI provider</label>
 <select id="provider"><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option><option value="claude">Claude · Anthropic</option><option value="openrouter">OpenRouter</option></select>
 <label for="preset">Model</label><select id="preset"></select>
-<input id="model" aria-label="ID model khusus" placeholder="ID model khusus" hidden>
-<label for="key">API key pribadi · hanya sesi Chrome ini</label>
+<input id="model" aria-label="Custom model ID" placeholder="Custom model ID" hidden>
+<label for="key">Personal API key · current Chrome session only</label>
 <input type="password" id="key" autocomplete="off" placeholder="API key">
 
-<label for="sites">Situs HTTPS · satu alamat per baris</label>
-<textarea id="sites" rows="4" placeholder="https://mail.google.com"></textarea>
-<nav><button id="fix">Aktifkan dan simpan</button><button id="off">Matikan dan hapus semua kunci</button></nav>
+<label for="sites">Allowed websites · one HTTPS address per line</label>
+<p>Enter the sites where you write. For a draft at https://tasks.example.com/issues/42, enter only https://tasks.example.com. This allows checks across the entire site.</p><textarea id="sites" rows="3" placeholder="https://tasks.example.com"></textarea>
+<nav><button id="fix">Enable and save</button><button id="off">Disable and clear all keys</button></nav>
 <p id="status" role="status"></p>
-<p>Ungu menandai saran AI. Merah menandai aturan lokal. Klik frasa untuk meninjau koreksi. OpenRouter dapat meneruskan teks ke penyedia model. Alamat situs dan model disimpan di perangkat.</p>
+<p>Purple underlines show AI suggestions. Red underlines show local corrections. Click a phrase to see an explanation in Indonesian. OpenRouter may forward your text to a model provider. Tulis stores website and model preferences on this device.</p>
 </main><script src="options.js"></script></html>

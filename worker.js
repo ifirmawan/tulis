@@ -18,7 +18,7 @@ async function check(text,sender){
   const provider=config.provider || 'openai'
   const slot='key_'+provider
   const key=(await chrome.storage.session.get(slot))[slot]
-  if(!key) return {error:'Masukkan kembali API key di opsi Tulis.'}
+  if(!key) return {error:'Re-enter your API key in Tulis settings.'}
   pending.get(id)?.abort()
   const controller=new AbortController()
   pending.set(id,controller)
@@ -29,13 +29,13 @@ async function check(text,sender){
       signal:AbortSignal.any([controller.signal,AbortSignal.timeout(20000)]),
       headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)
     })
-    if(!response.ok) return {error:response.status===401?'API key ditolak.':response.status===429?'Batas API atau kuota tercapai.':'Periksa model atau akses API ('+response.status+').'}
+    if(!response.ok) return {error:response.status===401?'The provider rejected your API key.':response.status===429?'API rate limit or quota reached.':'Check your model and API access ('+response.status+').'}
     const data=await response.json()
     if(controller.signal.aborted) return {}
     const edits=JSON.parse(read(data)).edits
     if(!Array.isArray(edits)) throw Error()
     return {edits:edits.filter(e=>e && ['original','fix','tip'].every(k=>typeof e[k]==='string')).slice(0,8)}
-  }catch{return controller.signal.aborted?{}:{error:'AI gagal merespons. Koreksi lokal tetap aktif.'}}
+  }catch{return controller.signal.aborted?{}:{error:'AI did not respond as expected. Local checks are still active.'}}
   finally{if(pending.get(id)===controller) pending.delete(id)}
 }
 chrome.runtime.onMessage.addListener((msg,sender,send)=>{

@@ -11,8 +11,8 @@
     s{color:#ba2446}strong{color:#087058}button{cursor:pointer;font:600 13px system-ui;border:none;
       padding:8px 13px;background:#106752;color:white;border-radius:8px}button+button{background:white;color:#325650}
   </style><div id="mirror"></div><div id="marks"></div>
-  <article hidden><small>TULIS · KOREKSI</small><p><s></s> → <strong></strong></p><p id="tip"></p>
-  <button>Terapkan</button> <button>Abaikan</button></article>`
+  <article lang="en" hidden><small>TULIS · CORRECTION</small><p><s></s> → <strong></strong></p><p id="tip" lang="id"></p>
+  <button>Apply</button> <button>Ignore</button></article>`
   const get=selector=>root.querySelector(selector)
   const mirror=get('#mirror'), marks=get('#marks'), card=get('article')
   let field, snapshot, hits=[], chosen, timer, composing=false
@@ -153,7 +153,7 @@
     chosen=hits.find(h=>e.clientX>=h.left && e.clientX<=h.right && e.clientY>=h.top && e.clientY<=h.bottom+4)
     if(!chosen) return
     const {item,left,top,bottom}=chosen
-    get('small').textContent=item.ai?'TULIS · AI':'TULIS · KOREKSI'
+    get('small').textContent=item.ai?'TULIS · AI':'TULIS · CORRECTION'
     get('s').textContent=item.original
     get('strong').textContent=item.fix
     get('#tip').textContent=item.tip

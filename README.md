@@ -11,17 +11,17 @@ Tulis is a Chrome extension that checks your English as you write. Click an unde
 2. Open `chrome://extensions` in desktop Chrome and enable **Developer mode**.
 3. Click **Load unpacked** and select the folder containing `manifest.json`. Keep that folder on disk.
 4. Refresh a page with a text box and type **We was ready for the demo.**
-5. Click the red underline under **We was**. Choose **Terapkan** (Apply) to change it to **We were**, or **Abaikan** (Ignore) to dismiss the suggestion. Press **Esc** to close the card.
+5. Click the red underline under **We was**. Choose **Apply** to change it to **We were**, or **Ignore** to dismiss the suggestion. Press **Esc** to close the card.
 
 After updating the extension files, click **Reload** on the Tulis card in `chrome://extensions` and refresh your writing tabs.
 
 ## Enable contextual AI checks
 
-You only need an API key if you want purple suggestions. Right-click the Tulis icon and choose **Options**, or open Tulis and click **Atur AI** (AI settings).
+You only need an API key if you want purple suggestions. Right-click the Tulis icon and choose **Options**, or open Tulis and click **AI settings**.
 
 ### 1. Choose who checks your writing
 
-Select OpenAI, Google Gemini, Claude (Anthropic), or OpenRouter under **Provider AI**. Choose a model available to your account. For a model outside the list, choose **ID model lain…** and enter its exact ID. The model must support structured output using JSON Schema.
+Select OpenAI, Google Gemini, Claude (Anthropic), or OpenRouter under **AI provider**. Choose a model available to your account. For a model outside the list, choose **Custom model ID…** and enter its exact ID. The model must support structured output using JSON Schema.
 
 | Provider | Where to create a key | Custom model ID |
 | --- | --- | --- |
@@ -30,13 +30,13 @@ Select OpenAI, Google Gemini, Claude (Anthropic), or OpenRouter under **Provider
 | Claude | [Anthropic Console](https://console.anthropic.com/settings/keys) | Use the Anthropic API model ID. |
 | OpenRouter | [OpenRouter Keys](https://openrouter.ai/settings/keys) | Include the publisher prefix, as in `vendor/model`. |
 
-Paste the key from your selected provider into **API key pribadi** (Personal API key). Tulis already knows the provider's API endpoint.
+Paste the key from your selected provider into **Personal API key**. Tulis already knows the provider's API endpoint.
 
 ### 2. Choose where you write
 
-**Situs HTTPS** (Allowed websites) controls which websites can send your drafts for AI review. Enter one site per line. Use the address of the web app where you type.
+**Allowed websites** controls which websites can send your drafts for AI review. Enter one site per line. Use the address of the web app where you type.
 
-For example, suppose you're writing a project update in an issue tracker. Your browser's address bar shows `https://tasks.example.com/projects/alpha/issues/42`. In **Situs HTTPS**, enter only:
+For example, suppose you're writing a project update in an issue tracker. Your browser's address bar shows `https://tasks.example.com/projects/alpha/issues/42`. In **Allowed websites**, enter only:
 
 ```text
 https://tasks.example.com
@@ -48,7 +48,7 @@ Replace this example with your actual site's address. Keep `https://`, the hostn
 
 ### 3. Save and test
 
-Click **Aktifkan dan simpan** (Enable and save). Return to an approved site and type a sample update in an empty draft:
+Click **Enable and save**. Return to an approved site and type a sample update in an empty draft:
 
 > I have finished the deployment yesterday.
 
@@ -59,7 +59,7 @@ Pause for 1.5 seconds. The model may suggest **I finished the deployment yesterd
 - After a typing pause, Tulis sends the **entire eligible field** to the active provider, including earlier sentences. Fields shorter than 6 or longer than 4,000 characters are skipped. Each pause can trigger another billable request.
 - OpenRouter may forward your draft to a model provider. Check your provider's data policies and pricing before using work content. Tulis skips standard password fields, but can't detect every secret.
 - Chrome stores the site list and model choices locally. The site list applies to every provider. Switching providers takes effect when you save. Tulis never switches automatically.
-- Each provider's key stays in Chrome session storage. Re-enter it after restarting Chrome or reloading the extension. **Matikan dan hapus semua kunci** (Disable and clear all keys) stops future AI checks. Previously sent requests may still be processed.
+- Each provider's key stays in Chrome session storage. Re-enter it after restarting Chrome or reloading the extension. **Disable and clear all keys** stops future AI checks. Previously sent requests may still be processed.
 - Local checks can run on HTTP and HTTPS pages where Chrome grants Tulis access. You can further restrict site access in Chrome's extension settings.
 
 ## Rewrite or translate a draft
@@ -68,10 +68,12 @@ Select text in a field and press **Alt + Shift + E**, or click the extension ico
 
 | Action | What it does |
 | --- | --- |
-| **Koreksi** | Check English grammar and spelling. Basic rules are available if Chrome's language model is unavailable. |
-| **Profesional** | Rewrite a draft in a professional tone. |
+| **Proofread** | Check English grammar and spelling. Basic rules are available if Chrome's language model is unavailable. |
+| **Professional** | Rewrite a draft in a professional tone. |
 | **ID → EN** or **EN → ID** | Translate between Indonesian and English. |
-| **Terapkan** or **Salin** | Apply the reviewed text or copy it to the clipboard. |
+| **Apply to field** or **Copy** | Apply the reviewed text or copy it to the clipboard. |
+
+The popup uses Chrome’s on-device translator for Indonesian explanations. If translation is unavailable, Tulis shows any matching local grammar tips.
 
 Keep the popup open while processing. Chrome may need to download a model on first use. Availability depends on your device, browser settings, and language pair.
 

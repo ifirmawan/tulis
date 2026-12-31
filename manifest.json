@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Tulis \u2022 English Coach",
-  "version": "1.3.0",
-  "description": "Koreksi dan terjemahkan draf kerja langsung di Chrome.",
+  "version": "1.3.1",
+  "description": "Check English grammar as you type and translate drafts between English and Indonesian.",
   "permissions": [
     "activeTab",
     "scripting",
