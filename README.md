@@ -1,45 +1,86 @@
 # Tulis — English Coach
 
-## AI kontekstual · 1.3
+Tulis is a Chrome extension that checks your English as you write. Click an underlined phrase to see a suggested edit and an explanation in Indonesian. You can review and apply the correction without leaving your draft.
 
-Setelah instalasi, klik kanan ikon Tulis → Opsi atau pilih Atur AI. Pilih OpenAI, Google Gemini, Claude (Anthropic), atau OpenRouter. Pilih model dari daftar atau gunakan “ID model lain…” untuk model yang mendukung JSON Schema. Masukkan API key provider tersebut serta alamat HTTPS seperti https://mail.google.com. Klik Aktifkan dan simpan. Model dan alamat tersimpan lokal. Kunci hanya di chrome.storage.session, masukkan lagi setelah restart Chrome atau reload ekstensi. Matikan dan hapus semua kunci untuk berhenti. Permintaan yang sudah terkirim mungkin tetap diproses.
+- **Red underlines** come from local spelling and grammar rules. They work without an API key.
+- **Purple underlines** come from an optional AI provider that reads the surrounding text for context.
 
-Setelah 1,5 detik tanpa ketikan, seluruh teks kolom yang diedit (6–4.000 karakter) di situs pilihan dikirim ke provider aktif. OpenRouter dapat meneruskan draf ke penyedia model. Pengaturan situs berlaku untuk semua provider. Berlaku untuk semua halaman di origin yang disetujui. Biaya API dan kebijakan data provider berlaku. Jangan aktifkan pada situs yang memuat informasi sensitif. Filter kolom sensitif tidak menjamin semua rahasia terdeteksi. Gunakan kunci proyek khusus dan pantau penggunaan.
+## Install and try it
 
-Klik frasa bergaris ungu untuk penjelasan AI dalam bahasa Indonesia dan tombol Terapkan atau Abaikan. Garis merah tetap berasal dari aturan lokal. Saran ambigu, lintas elemen pemformatan atau untuk teks yang telah berubah dapat dilewati. Kesalahan API muncul sementara di kanan bawah halaman.
+1. [Download the source ZIP](https://github.com/ifirmawan/tulis/archive/refs/heads/main.zip) and extract it, or clone this repository.
+2. Open `chrome://extensions` in desktop Chrome and enable **Developer mode**.
+3. Click **Load unpacked** and select the folder containing `manifest.json`. Keep that folder on disk.
+4. Refresh a page with a text box and type **We was ready for the demo.**
+5. Click the red underline under **We was**. Choose **Terapkan** (Apply) to change it to **We were**, or **Abaikan** (Ignore) to dismiss the suggestion. Press **Esc** to close the card.
 
-## Instalasi
+After updating the extension files, click **Reload** on the Tulis card in `chrome://extensions` and refresh your writing tabs.
 
-Buka chrome://extensions di Chrome desktop, aktifkan Developer mode, klik Load unpacked dan pilih folder berisi manifest.json. Simpan folder tersebut selama ekstensi digunakan.
+## Enable contextual AI checks
 
-Fokuskan kolom pada halaman web biasa. Blok bagian yang ingin diperbaiki atau biarkan tanpa seleksi untuk seluruh kolom. Tekan Alt+Shift+E atau klik ikon ekstensi. Atur pintasan di chrome://extensions/shortcuts bila perlu.
+You only need an API key if you want purple suggestions. Right-click the Tulis icon and choose **Options**, or open Tulis and click **Atur AI** (AI settings).
 
-- Koreksi memeriksa bahasa Inggris dan meminta penjelasan singkat dalam bahasa Inggris.
-- Profesional merapikan nada draf bahasa Inggris.
-- ID → EN dan EN → ID menerjemahkan. Untuk memoles terjemahan, salin hasil ke draf lalu pilih Profesional.
-- Periksa hasil dan edit bila perlu. Terapkan mengganti bagian yang semula dipilih atau seluruh isi kolom. Salin bisa digunakan untuk editor khusus.
+### 1. Choose who checks your writing
 
-Popup menggunakan activeTab dan scripting. Untuk pemeriksaan otomatis, Chrome meminta akses ke halaman HTTP dan HTTPS. Anda dapat membatasi akses situs melalui pengaturan ekstensi. Mode lokal tidak memerlukan API key. Chrome mungkin mengunduh model lokal berukuran besar. Biarkan popup terbuka saat memproses. Menutupnya menghapus draf popup. Ketersediaan AI bergantung perangkat, kebijakan Chrome dan bahasa. Tanpa Prompt API hanya ada aturan koreksi dasar. Terjemahan memerlukan Translator API dan pasangan bahasa yang tersedia.
+Select OpenAI, Google Gemini, Claude (Anthropic), or OpenRouter under **Provider AI**. Choose a model available to your account. For a model outside the list, choose **ID model lain…** and enter its exact ID. The model must support structured output using JSON Schema.
 
-Batas 4.000 karakter. Editor berbasis kanvas, iframe, halaman internal Chrome dan beberapa editor khusus mungkin memerlukan salin-tempel. Penggantian berupa teks biasa dan dapat menghilangkan format. Tinjau angka, nama dan maksud sebelum mengirim.
-
-
-## Koreksi langsung
-
-Setelah memperbarui ekstensi, klik Reload di chrome://extensions dan muat ulang halaman kerja. Ketik misalnya “We was ready” di kolom teks. Tunggu sekitar 220 ms lalu klik frasa bergaris merah untuk melihat saran dan penjelasan. Terapkan mengganti frasa tersebut, Abaikan menyembunyikannya sampai teks berubah atau kolom ditinggalkan. Esc menutup kartu.
-
-Pemeriksaan aturan dasar berjalan lokal pada kolom aktif hingga 20.000 karakter di halaman utama. Aturannya mencakup sejumlah pola tata bahasa dan salah eja bahasa Inggris. AI bawaan Chrome tersedia melalui popup. Teks yang terpisah oleh pemformatan di editor kaya dapat terlewat. Posisi garis dapat bergeser pada tata letak kompleks. Kolom kata sandi standar dikecualikan.
-
-
-## Provider dan pengujian
-
-| Provider | Format API | ID model khusus |
+| Provider | Where to create a key | Custom model ID |
 | --- | --- | --- |
-| OpenAI | Responses | ID model OpenAI |
-| Google Gemini | generateContent | Tanpa awalan models/ |
-| Claude | Messages | ID dari Anthropic Console |
-| OpenRouter | Chat Completions | vendor/model |
+| OpenAI | [OpenAI API keys](https://platform.openai.com/api-keys) | Use the model ID for the Responses API. |
+| Google Gemini | [Google AI Studio](https://aistudio.google.com/apikey) | Omit the `models/` prefix. |
+| Claude | [Anthropic Console](https://console.anthropic.com/settings/keys) | Use the Anthropic API model ID. |
+| OpenRouter | [OpenRouter Keys](https://openrouter.ai/settings/keys) | Include the publisher prefix, as in `vendor/model`. |
 
-Pilihan model disimpan per provider. Kunci disimpan terpisah untuk setiap provider selama sesi Chrome. Hanya satu provider aktif. Pergantian berlaku saat menyimpan. Jika model tidak tersedia, periksa akses akun dan dukungan structured outputs. Tidak ada perpindahan otomatis ke provider lain. Fitur popup tetap menggunakan AI bawaan Chrome.
+Paste the key from your selected provider into **API key pribadi** (Personal API key). Tulis already knows the provider's API endpoint.
 
-Jalankan `node tests/providers.cjs` dengan Node.js 22 untuk menguji adapter dengan respons simulasi tanpa kunci atau biaya API.
+### 2. Choose where you write
+
+**Situs HTTPS** (Allowed websites) controls which websites can send your drafts for AI review. Enter one site per line. Use the address of the web app where you type.
+
+For example, suppose you're writing a project update in an issue tracker. Your browser's address bar shows `https://tasks.example.com/projects/alpha/issues/42`. In **Situs HTTPS**, enter only:
+
+```text
+https://tasks.example.com
+```
+
+Replace this example with your actual site's address. Keep `https://`, the hostname, and any custom port. Leave out paths, query strings, and fragments.
+
+**This allows AI checks across the entire site**, including other projects on the same hostname. A separate subdomain needs its own entry. Only add sites where you have permission to share drafts with the provider.
+
+### 3. Save and test
+
+Click **Aktifkan dan simpan** (Enable and save). Return to an approved site and type a sample update in an empty draft:
+
+> I have finished the deployment yesterday.
+
+Pause for 1.5 seconds. The model may suggest **I finished the deployment yesterday** because *yesterday* specifies a completed time in the past. Click a purple underline to review the explanation. Suggestions vary by model. Saving the settings does not validate the key until the first request.
+
+## Privacy and costs
+
+- After a typing pause, Tulis sends the **entire eligible field** to the active provider, including earlier sentences. Fields shorter than 6 or longer than 4,000 characters are skipped. Each pause can trigger another billable request.
+- OpenRouter may forward your draft to a model provider. Check your provider's data policies and pricing before using work content. Tulis skips standard password fields, but can't detect every secret.
+- Chrome stores the site list and model choices locally. The site list applies to every provider. Switching providers takes effect when you save. Tulis never switches automatically.
+- Each provider's key stays in Chrome session storage. Re-enter it after restarting Chrome or reloading the extension. **Matikan dan hapus semua kunci** (Disable and clear all keys) stops future AI checks. Previously sent requests may still be processed.
+- Local checks can run on HTTP and HTTPS pages where Chrome grants Tulis access. You can further restrict site access in Chrome's extension settings.
+
+## Rewrite or translate a draft
+
+Select text in a field and press **Alt + Shift + E**, or click the extension icon. With no selection, Tulis uses the whole field. The popup uses Chrome's built-in AI independently of your selected cloud provider.
+
+| Action | What it does |
+| --- | --- |
+| **Koreksi** | Check English grammar and spelling. Basic rules are available if Chrome's language model is unavailable. |
+| **Profesional** | Rewrite a draft in a professional tone. |
+| **ID → EN** or **EN → ID** | Translate between Indonesian and English. |
+| **Terapkan** or **Salin** | Apply the reviewed text or copy it to the clipboard. |
+
+Keep the popup open while processing. Chrome may need to download a model on first use. Availability depends on your device, browser settings, and language pair.
+
+## Troubleshooting
+
+- **Only red underlines appear.** Check the active provider, session key, model access, and exact website address. Watch the lower-right corner for API errors. A successful check can also return no corrections.
+- **Underlines are missing or misplaced.** Local rules check up to 20,000 characters in the active field. Embedded frames, canvas editors, and phrases split across formatting boundaries may be skipped. Use the popup to paste and copy text manually. Applying plain text can remove formatting.
+- **The shortcut doesn't work.** Assign a shortcut at `chrome://extensions/shortcuts`.
+
+## Development
+
+No build step is required. Run `node tests/providers.cjs` with Node.js 22 to test all four provider adapters using simulated responses. The tests use no live keys and make no paid API calls.
