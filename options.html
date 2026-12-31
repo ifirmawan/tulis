@@ -1,0 +1,20 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Tulis · AI</title>
+<link rel="stylesheet" href="style.css">
+<style>body{margin:5vh auto;width:min(520px,96vw)}input,textarea,select{font:inherit;box-sizing:border-box;width:100%;padding:10px;border:1px solid #ccd8d1;border-radius:8px;margin:6px 0 14px}p{margin-bottom:16px}</style>
+<header>Tulis <small>AI · BYOK</small></header>
+<main>
+<h2>Koreksi saat mengetik</h2>
+<p>Setelah jeda 1,5 detik, isi kolom aktif hingga 4.000 karakter dikirim ke provider yang dipilih di situs yang Anda izinkan. Permintaan dikenai biaya API. Hindari situs dengan data rahasia.</p>
+<label for="provider">Provider AI</label>
+<select id="provider"><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option><option value="claude">Claude · Anthropic</option><option value="openrouter">OpenRouter</option></select>
+<label for="preset">Model</label><select id="preset"></select>
+<input id="model" aria-label="ID model khusus" placeholder="ID model khusus" hidden>
+<label for="key">API key pribadi · hanya sesi Chrome ini</label>
+<input type="password" id="key" autocomplete="off" placeholder="API key">
+
+<label for="sites">Situs HTTPS · satu alamat per baris</label>
+<textarea id="sites" rows="4" placeholder="https://mail.google.com"></textarea>
+<nav><button id="fix">Aktifkan dan simpan</button><button id="off">Matikan dan hapus semua kunci</button></nav>
+<p id="status" role="status"></p>
+<p>Ungu menandai saran AI. Merah menandai aturan lokal. Klik frasa untuk meninjau koreksi. OpenRouter dapat meneruskan teks ke penyedia model. Alamat situs dan model disimpan di perangkat.</p>
+</main><script src="options.js"></script></html>

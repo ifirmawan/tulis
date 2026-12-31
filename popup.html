@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><title>Tulis</title>
+<link rel="stylesheet" href="style.css">
+<header><b>✎</b> Tulis <small>ENGLISH COACH</small><kbd>Alt Shift E</kbd></header>
+<main>
+<button id="options" style="float:right;margin-left:8px;padding:2px 8px">Atur AI</button>
+<label for="draft">Draf Anda</label><span id="origin"></span>
+<textarea id="draft" rows="4" placeholder="Ketik atau tempel draf di sini…" maxlength="4000"></textarea>
+<nav><button id="fix">Koreksi</button><button id="tone">Profesional</button><button id="translate">ID → EN</button><button id="reverse">EN → ID</button></nav>
+<p id="status" role="status">Pilih tindakan. Chrome mungkin perlu mengunduh model pada penggunaan pertama.</p>
+<section hidden>
+<label for="result">Usulan</label>
+<textarea rows="5" id="result"></textarea>
+<aside hidden></aside>
+<footer><button id="copy">Salin</button><button id="apply">Terapkan ke kolom ↗</button></footer>
+</section>
+</main>
+<script src="rules.js"></script><script src="popup.js"></script></html>

@@ -1,0 +1,12 @@
+body{margin:0;width:428px;background:#f6f7f3;color:#183d37;font:14px/1.5 system-ui}
+header,nav,footer{display:flex;align-items:center;gap:7px}
+header{padding:16px 20px;background:#103c35;color:white;font:bold 25px Georgia}
+b{color:#c6f58a}small,kbd{font:600 10px system-ui;letter-spacing:1px;color:#c8dfd6}
+kbd{margin-left:auto;border:1px solid #51736b;border-radius:5px;padding:4px}
+main{padding:18px}label{font-weight:650}span{float:right;font-size:12px;color:#536762}
+textarea{box-sizing:border-box;width:100%;border:1px solid #ccd8d1;border-radius:10px;padding:12px;resize:vertical;max-height:150px;margin:7px 0;font:15px/1.5 system-ui;color:#182e29;outline-color:#188470}
+button{flex:auto;padding:10px 6px;background:white;color:inherit;font:bold 13px system-ui;border:1px solid #cad7d1;border-radius:8px;cursor:pointer}
+#fix,#apply{background:#126956;color:white;border-color:transparent}
+button:hover{filter:brightness(.92)}button:disabled{opacity:.5;cursor:default}
+p,aside{font-size:13px;color:#50635d;margin:12px 0 0}
+section{margin-top:12px}aside{background:#e5efd9;padding:10px;border-radius:8px;margin:0 0 12px;max-height:74px;overflow:auto}
