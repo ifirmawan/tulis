@@ -7,13 +7,15 @@ Tulis is a Chrome extension that checks your English as you write. Click an unde
 
 ## Install and try it
 
-1. [Download the source ZIP](https://github.com/ifirmawan/tulis/archive/refs/heads/main.zip) and extract it, or clone this repository.
-2. Open `chrome://extensions` in desktop Chrome and enable **Developer mode**.
-3. Click **Load unpacked** and select the folder containing `manifest.json`. Keep that folder on disk.
-4. Refresh a page with a text box and type **We was ready for the demo.**
-5. Click the red underline under **We was**. Choose **Apply** to change it to **We were**, or **Ignore** to dismiss the suggestion. Press **Esc** to close the card.
+1. Open the [latest GitHub release](https://github.com/ifirmawan/tulis/releases/latest).
+2. Under **Assets**, download the extension ZIP named `Tulis-v<version>.zip` (for example, `Tulis-v1.3.1.zip`). Skip the **Source code** archives.
+3. Extract the ZIP into a folder you plan to keep. Chrome loads the extension from this folder.
+4. Open `chrome://extensions` in desktop Chrome and enable **Developer mode**.
+5. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
+6. Refresh a page with a text box and type **We was ready for the demo.**
+7. Click the red underline under **We was**. Choose **Apply** to change it to **We were**, or **Ignore** to dismiss the suggestion. Press **Esc** to close the card.
 
-After updating the extension files, click **Reload** on the Tulis card in `chrome://extensions` and refresh your writing tabs.
+**Updating Tulis?** Extract the latest release ZIP into your existing Tulis folder, replacing the old extension files. Click **Reload** on the Tulis card in `chrome://extensions` and refresh your writing tabs.
 
 ## Enable contextual AI checks
 
