@@ -1,0 +1,54 @@
+name: Release Chrome extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event.created && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Check out the tagged revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify the signed tag and build the extension
+        run: bash .github/package-release.sh "$TAG"
+
+      - name: Publish the release and installation ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          zip="Tulis-$TAG.zip"
+          remote=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)
+          test "$remote" = "$(git rev-parse "refs/tags/$TAG")"
+          cat > "$RUNNER_TEMP/notes.md" <<NOTES
+          ## Install Tulis
+
+          Download **$zip** under **Assets** and extract it into a folder you plan to keep.
+          Open \`chrome://extensions\`, enable **Developer mode**, and click **Load unpacked**.
+          Select the extracted folder containing \`manifest.json\` and refresh your writing tabs.
+
+          To update, replace the files in your existing extension folder and click **Reload**.
+
+          **SHA-256** for $zip
+
+          \`$(sha256sum "$zip" | cut -d' ' -f1)\`
+          NOTES
+          gh release create "$TAG" "$zip" --verify-tag --title "Tulis $TAG" \
+            --notes-file "$RUNNER_TEMP/notes.md" --generate-notes

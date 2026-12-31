@@ -88,3 +88,17 @@ Keep the popup open while processing. Chrome may need to download a model on fir
 ## Development
 
 No build step is required. Run `node tests/providers.cjs` with Node.js 22 to test all four provider adapters using simulated responses. The tests use no live keys and make no paid API calls.
+
+## Publish a release
+
+Update the three-part version in `manifest.json`, commit the change, and push the commit to GitHub. From that commit, create and push a new signed tag:
+
+```bash
+version="v$(node -p "require('./manifest.json').version")"
+git tag -s "$version" -m "Tulis $version"
+git push origin "refs/tags/$version"
+```
+
+The [release workflow](https://github.com/ifirmawan/tulis/actions/workflows/release.yml) checks the tag against the pinned maintainer GPG fingerprint and the manifest version. It tests the provider adapters, checks the packaged files, and publishes the ZIP with English installation instructions, a SHA-256 checksum, and GitHub-generated change notes. Keep the private signing key on your machine. The repository contains only the public key.
+
+To test packaging locally after signing and before pushing, run `bash .github/package-release.sh "$version"` from the tagged commit. No release is published by this command.
